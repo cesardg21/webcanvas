@@ -1,3 +1,4 @@
+import { appPath } from './app-path.ts';
 import type { Project } from '@/types';
 import type { CanvasSnapshot, UploadedImage } from './canvas-types';
 
@@ -12,7 +13,7 @@ export async function saveProject(
     snapshot: CanvasSnapshot,
     revision: number,
 ): Promise<{ saved: true; revision: number } | { saved: false; conflict: true }> {
-    const response = await fetch(`/projects/${projectId}`, {
+    const response = await fetch(appPath(`/projects/${projectId}`), {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json',
@@ -28,7 +29,7 @@ export async function saveProject(
 }
 
 export async function getProject(projectId: number): Promise<Project> {
-    const response = await fetch(`/projects/${projectId}/state`, {
+    const response = await fetch(appPath(`/projects/${projectId}/state`), {
         headers: { Accept: 'application/json' },
         cache: 'no-store',
     });
@@ -40,7 +41,7 @@ export async function getProject(projectId: number): Promise<Project> {
 export async function uploadProjectImage(projectId: number, file: File): Promise<UploadedImage> {
     const body = new FormData();
     body.append('image', file);
-    const response = await fetch(`/projects/${projectId}/images`, {
+    const response = await fetch(appPath(`/projects/${projectId}/images`), {
         method: 'POST',
         headers: { Accept: 'application/json', 'X-CSRF-TOKEN': csrfToken() },
         body,

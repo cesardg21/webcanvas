@@ -8,6 +8,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { appPath } from '@/lib/app-path';
 import type { Project } from '@/types';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { ArrowRight, LayoutGrid, PanelsTopLeft, Plus, Search } from 'lucide-react';
@@ -29,7 +30,7 @@ export default function Projects({
         <div className="library">
             <Head title="Projects" />
             <header className="library-header">
-                <Link href="/" className="brand">
+                <Link href={appPath('/')} className="brand">
                     <span className="brand-icon">
                         <PanelsTopLeft size={21} />
                     </span>
@@ -103,7 +104,7 @@ export default function Projects({
                     <form
                         onSubmit={(e) => {
                             e.preventDefault();
-                            form.post('/projects');
+                            form.post(appPath('/projects'));
                         }}
                         className="dialog-form"
                     >
@@ -139,7 +140,7 @@ export default function Projects({
                         <Button
                             variant="destructive"
                             onClick={() => {
-                                router.delete(`/projects/${deleting!.id}`);
+                                router.delete(appPath(`/projects/${deleting!.id}`));
                                 setDeleting(null);
                             }}
                         >
