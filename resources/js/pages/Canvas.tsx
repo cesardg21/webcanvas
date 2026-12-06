@@ -9,6 +9,7 @@ import { LinkScreensDialog } from '@/components/link-screens-dialog';
 import { ScreenConnections } from '@/components/screen-connections';
 import { Button } from '@/components/ui/button';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { appPath } from '@/lib/app-path';
 import { clamp } from '@/lib/canvas';
 import { canvasObjects, itemLabels } from '@/lib/items';
 import { linkScreens } from '@/lib/screens';
@@ -131,7 +132,7 @@ export default function Canvas({ project }: { project: Project }) {
         deleteItems([id]);
     }
     const backToProjects = async () => {
-        if (await save()) router.visit('/');
+        if (await save()) router.visit(appPath('/'));
     };
     return (
         <CanvasQuickMenu

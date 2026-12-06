@@ -10,10 +10,16 @@ const snapshot = {
     viewport: { x: 100, y: 140, zoom: 0.6 },
 };
 
-function mockSession(context: TestContext) {
+function mockSession(context: TestContext, basePath = '') {
     Object.defineProperty(globalThis, 'document', {
         configurable: true,
-        value: { querySelector: () => ({ content: 'test-csrf-token' }) },
+        value: {
+            querySelector: (selector: string) => {
+                if (selector === 'meta[name="csrf-token"]') return { content: 'test-csrf-token' };
+                if (selector === 'meta[name="app-base-path"]') return { content: basePath };
+                return null;
+            },
+        },
     });
     context.after(() => Reflect.deleteProperty(globalThis, 'document'));
 }
@@ -64,4 +70,21 @@ test('image uploads send the file and surface server validation errors', async (
         );
     });
     await assert.rejects(uploadProjectImage(7, file), /Image dimensions are too large/);
+});
+
+test('project requests use the path WebCanvas is mounted under', async (context) => {
+    mockSession(context, '/webcanvas');
+    const urls: string[] = [];
+    context.mock.method(globalThis, 'fetch', async (url: string) => {
+        urls.push(url);
+        return Response.json({ revision: 4, project: { ...snapshot, id: 7, revision: 4 } });
+    });
+    await saveProject(7, snapshot, 3);
+    await getProject(7);
+    await uploadProjectImage(7, new File(['image'], 'image.png', { type: 'image/png' }));
+    assert.deepEqual(urls, [
+        '/webcanvas/projects/7',
+        '/webcanvas/projects/7/state',
+        '/webcanvas/projects/7/images',
+    ]);
 });

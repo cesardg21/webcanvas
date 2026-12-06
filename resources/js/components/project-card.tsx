@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { appPath } from '@/lib/app-path';
 import { itemLabels } from '@/lib/items';
 import type { Project } from '@/types';
 import { Link } from '@inertiajs/react';
@@ -9,7 +10,7 @@ export function ProjectCard({ project, index, onDelete }: Props) {
     return (
         <article className="project-card">
             <Link
-                href={`/projects/${project.id}`}
+                href={appPath(`/projects/${project.id}`)}
                 className="project-preview"
                 style={{ backgroundColor: ['#eaf1fc', '#edf0f7', '#e8f0f7'][index % 3] }}
             >
@@ -54,7 +55,7 @@ export function ProjectCard({ project, index, onDelete }: Props) {
                 </span>
             </Link>
             <div className="project-info">
-                <Link href={`/projects/${project.id}`}>
+                <Link href={appPath(`/projects/${project.id}`)}>
                     <h3>{project.name}</h3>
                     <p>
                         {project.screens.length + (project.items?.length ?? 0)}{' '}

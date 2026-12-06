@@ -1,3 +1,4 @@
+import { appPath } from '@/lib/app-path';
 import { isShape, itemLabels } from '@/lib/items';
 import type { CanvasItem } from '@/types';
 import { MoveUpRight, Square } from 'lucide-react';
@@ -81,7 +82,11 @@ export function CanvasItemView({ item, selected, onStart, onChange }: Props) {
                 </svg>
             )}
             {item.kind === 'image' && (
-                <img src={item.src ?? ''} alt={item.content || 'Canvas image'} draggable={false} />
+                <img
+                    src={item.src ? appPath(item.src) : undefined}
+                    alt={item.content || 'Canvas image'}
+                    draggable={false}
+                />
             )}
             {editable && (
                 <div
